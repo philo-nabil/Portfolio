@@ -3,33 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Philobatir Nabil · Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Philobatir Nabil · Embedded Systems &amp; Robotics</title>
+<meta name="description" content="Philobatir Nabil, Computer & Communications Engineering student at Alexandria National University (graduating 2027). Embedded C on AVR, robotics control, and crystal-11, a VS Code extension for ATmega32A.">
+<meta name="author" content="Philobatir Nabil">
+<meta name="theme-color" content="#F7F2E9">
+<link rel="canonical" href="https://philo-nabil.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://philo-nabil.github.io/Portfolio/">
+<meta property="og:title" content="Philobatir Nabil · Embedded Systems & Robotics">
+<meta property="og:description" content="Computer & Communications Engineering student (2027). Embedded C on AVR, robotics control, and crystal-11, a VS Code extension for ATmega32A.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Philobatir Nabil · Embedded Systems & Robotics">
+<meta name="twitter:description" content="Computer & Communications Engineering student (2027). Embedded C on AVR, robotics control, and crystal-11, a VS Code extension for ATmega32A.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:       #F7F2E9;
     --surface:  #FDFAF3;
     --surface2: #F0EAD8;
     --border:   #DDD4C0;
-    --accent:   #7C3D12;
-    --accent2:  #B8622A;
-    --gold:     #C9953A;
+    --rule:     #CFC3AA;
+    --accent:   #7C3D12;   /* dark brown: headings, links, primary action */
+    --accent2:  #B8622A;   /* orange-brown: large type, waveform, borders */
+    --accent-t: #94481A;   /* orange-brown dark enough for small text */
     --text:     #251408;
-    --muted:    #7A6450;
-    --light:    #A8957E;
+    --muted:    #6B5543;
+
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:  'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono:  'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body {
-    background: var(--bg);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--rule) var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
   }
 
-  /* ── GRAIN OVERLAY ── */
+  body {
+    background: var(--bg);
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    caret-color: var(--accent);
+  }
+
+  ::selection { background: var(--accent); color: var(--surface); }
+
+  /* paper grain: part of the original identity, kept faint */
   body::before {
     content: '';
     position: fixed;
@@ -40,609 +73,653 @@
     opacity: 0.6;
   }
 
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s var(--ease-out);
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 10;
+    background: var(--accent);
+    color: var(--surface);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
   .page {
-    max-width: 900px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 56px 40px 80px;
+    padding: 72px 40px 56px;
     position: relative;
     z-index: 1;
   }
 
-  /* ── HEADER ── */
-  header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: end;
-    padding-bottom: 36px;
-    border-bottom: 1.5px solid var(--border);
-    margin-bottom: 48px;
-    animation: fadeUp 0.6s ease both;
-  }
+  /* ── HERO ── */
+  header { margin-bottom: 56px; }
 
-  .name-block h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
     font-weight: 900;
-    line-height: 1.05;
-    color: var(--text);
-    letter-spacing: -0.02em;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
   }
+  h1 span { color: var(--accent2); }
+  h1, h2, h3, .role, .footer-cta { font-variant-numeric: lining-nums; }
 
-  .name-block h1 span {
-    color: var(--accent2);
-  }
-
-  .name-block .role {
-    margin-top: 8px;
-    font-size: 0.95rem;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  .name-block .role strong {
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .name-block .bio {
-    margin-top: 12px;
-    font-size: 0.88rem;
-    line-height: 1.65;
-    color: var(--muted);
-    max-width: 480px;
-  }
-
-  .contact-block {
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .contact-block a, .contact-block span {
-    font-size: 0.82rem;
-    color: var(--muted);
-    text-decoration: none;
-    font-family: 'DM Mono', monospace;
-    transition: color 0.2s;
+  .wave {
     display: block;
-  }
-
-  .contact-block a:hover { color: var(--accent2); }
-
-  /* ── SECTION LABEL ── */
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    animation: fadeUp 0.6s ease both;
-  }
-
-  .section-label h2 {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ── PROJECTS GRID ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 16px;
-    margin-bottom: 48px;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(124,61,18,0.10);
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(201,149,58,0.04) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  /* Featured card */
-  .card.featured {
-    grid-row: 1 / 3;
-    border-color: var(--accent2);
-  }
-
-  .card.featured::after {
-    content: '★ FEATURED';
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: var(--surface);
-    background: var(--accent2);
-    padding: 4px 10px;
-    border-radius: 20px;
-  }
-
-  .card-top-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--gold));
-    border-radius: 16px 16px 0 0;
-  }
-
-  .card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
-    padding-right: 80px;
-    line-height: 1.3;
-  }
-
-  .card.featured h3 {
-    font-size: 1.35rem;
-    padding-right: 90px;
-  }
-
-  .card .sub {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 22px 0 26px;
     color: var(--accent2);
-    margin-bottom: 12px;
-    letter-spacing: 0.04em;
+    overflow: visible;
   }
 
-  .card p {
-    font-size: 0.875rem;
+  .role {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent);
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  .bio {
+    margin-top: 16px;
+    font-size: 1.06rem;
     line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 16px;
+    max-width: 60ch;
   }
 
-  .card.featured p { font-size: 0.92rem; }
+  .facts {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
 
-  .tags {
+  .contact {
+    margin-top: 28px;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: auto;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
   }
 
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    padding: 3px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.02em;
-  }
-
-  /* Full-width card */
-  .card.full {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  .card.full .card-right { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-
-  /* ── GITHUB LINK ── */
-  .gh-link {
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 14px;
-    margin-bottom: 4px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent2);
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--rule);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    padding: 5px 12px;
-    border-radius: 20px;
-    transition: all 0.2s ease;
+    transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
   }
+  .btn:hover { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .btn.primary:hover { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .btn svg { flex-shrink: 0; }
 
-  .gh-link:hover {
-    background: var(--accent);
-    color: var(--surface);
-    border-color: var(--accent);
+  /* ── NAV ── */
+  nav {
+    border-top: 1.5px solid var(--text);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 64px;
   }
-
-  .gh-link svg {
-    flex-shrink: 0;
-  }
-
-  /* ── SKILLS ── */
-  .skills-section {
-    margin-bottom: 48px;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .skills-grid {
+  nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 0 28px;
+    list-style: none;
   }
-
-  .skill-pill {
-    font-size: 0.82rem;
+  nav a {
+    display: inline-block;
+    padding: 12px 0;
+    font-size: 0.92rem;
     font-weight: 500;
-    color: var(--text);
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    padding: 6px 16px;
-    border-radius: 100px;
-    transition: all 0.2s ease;
-    cursor: default;
-  }
-
-  .skill-pill:hover {
-    background: var(--accent);
-    color: var(--surface);
-    border-color: var(--accent);
-  }
-
-  /* ── EXPERIENCE ── */
-  .experience-section {
-    margin-bottom: 48px;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .exp-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .exp-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(124,61,18,0.08);
-  }
-
-  .exp-card .exp-title {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .exp-card .exp-org {
-    font-size: 0.78rem;
     color: var(--muted);
-    margin-bottom: 8px;
-    line-height: 1.4;
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 72px; scroll-margin-top: 24px; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin-bottom: 24px;
   }
 
-  .exp-card .exp-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent2);
+  .meta {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--accent-t);
     margin-bottom: 10px;
   }
 
-  .exp-card .exp-desc {
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.6;
-    border-top: 1px solid var(--border);
-    padding-top: 10px;
-    margin-top: 2px;
+  /* ── FEATURED PROJECT ── */
+  .featured {
+    background: var(--surface);
+    border: 1.5px solid var(--accent2);
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 14px 40px -18px rgba(124, 61, 18, 0.28);
+    margin-bottom: 8px;
   }
+  .featured-head {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .featured-head img {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    flex-shrink: 0;
+  }
+  .featured h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .featured .meta { margin: 6px 0 0; }
+  .featured-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 36px;
+  }
+  .featured-body p { font-size: 1.02rem; margin-bottom: 12px; }
+  .featured-body p:last-child { margin-bottom: 0; }
+  .featured .links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .points { list-style: disc; padding-left: 18px; font-size: 0.95rem; }
+  .points li { margin-bottom: 8px; padding-left: 2px; }
+  .points li:last-child { margin-bottom: 0; }
+  .points li::marker { color: var(--accent2); }
+
+  /* ── PROJECT INDEX ── */
+  .project-list { list-style: none; }
+  .project {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 12px 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .project:last-child { border-bottom: 0; }
+
+  .project h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-wrap: balance;
+  }
+  .role-note {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .project .meta { margin-bottom: 0; }
+  .project-body p { max-width: 62ch; }
+
+  .text-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 14px;
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+  .text-links a { display: inline-flex; align-items: center; min-height: 32px; }
+
+  .private {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* video thumbnail */
+  .video {
+    display: block;
+    position: relative;
+    max-width: 440px;
+    margin-top: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .video img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .video:hover img { transform: scale(1.03); }
+  .video .play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37, 20, 8, 0.22);
+    transition: background 0.3s var(--ease-out);
+  }
+  .video:hover .play { background: rgba(37, 20, 8, 0.38); }
+  .video .play > span {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px -6px rgba(37, 20, 8, 0.5);
+  }
+
+  /* ── EXPERIENCE / CERTIFICATES ── */
+  .exp-list { list-style: none; border-top: 1px solid var(--rule); }
+  .exp-list li, .cert {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 4px 40px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cert { border-top: 1px solid var(--rule); }
+  .exp-year {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--accent-t);
+    font-variant-numeric: tabular-nums;
+    padding-top: 3px;
+  }
+  .exp-title { font-weight: 600; font-size: 1.05rem; }
+  .exp-org { color: var(--muted); }
+  .exp-desc { margin-top: 6px; max-width: 62ch; }
+
+  /* ── SKILLS ── */
+  .skills {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .skills dt, .skills dd {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+  .skills .learning { color: var(--muted); }
 
   /* ── FOOTER ── */
   footer {
-    border-top: 1.5px solid var(--border);
-    padding-top: 24px;
+    border-top: 1.5px solid var(--text);
+    padding-top: 28px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
     justify-content: space-between;
-    align-items: center;
-    animation: fadeUp 0.5s ease both;
+    align-items: baseline;
   }
-
-  footer p {
-    font-size: 0.78rem;
-    color: var(--light);
-    font-family: 'DM Mono', monospace;
+  .footer-cta {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 34ch;
   }
+  .copy { font-size: 0.88rem; color: var(--muted); }
 
-  .open-badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent2);
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    padding: 5px 14px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .open-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #4CAF50;
-    display: inline-block;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.85); }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .card:nth-child(1) { animation-delay: 0.05s; }
-  .card:nth-child(2) { animation-delay: 0.12s; }
-  .card:nth-child(3) { animation-delay: 0.18s; }
-  .card:nth-child(4) { animation-delay: 0.24s; }
-
-  /* ── DECORATIVE CORNER ── */
-  .corner-deco {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    width: 120px;
-    height: 120px;
-    opacity: 0.06;
-    pointer-events: none;
-  }
   /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    .featured-body { grid-template-columns: 1fr; gap: 16px; }
+    .project, .exp-list li, .cert { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+    .skills dt { padding-bottom: 2px; border-bottom: 0; }
+    .skills dd { padding-top: 0; }
+  }
+
   @media (max-width: 640px) {
-    .page { padding: 32px 20px 60px; }
-
-    header {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .contact-block { text-align: left; }
-
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-    .card.featured { grid-row: auto; }
-    .card.full { grid-template-columns: 1fr; }
-
-    .exp-grid { grid-template-columns: 1fr; }
-
-    .name-block h1 { font-size: 2.2rem; }
+    .page { padding: 40px 20px 40px; }
+    header { margin-bottom: 40px; }
+    nav { margin-bottom: 48px; }
+    nav ul { gap: 0 20px; }
+    section { margin-bottom: 56px; }
+    .featured { padding: 22px; border-radius: 16px; }
+    .featured-head { gap: 14px; align-items: flex-start; }
+    .featured-head img { width: 52px; height: 52px; border-radius: 12px; }
+    .project { padding: 26px 0; }
+    .btn { font-size: 0.88rem; padding: 10px 15px; }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
 <div class="page">
 
-  <!-- HEADER -->
   <header>
-    <div class="name-block">
-      <h1>Philobatir<br><span>Nabil</span></h1>
-      <p class="role">
-        Computer & Communications Engineering ·
-        <strong>Alexandria National University</strong>
-      </p>
-      <p class="bio">
-        Embedded systems & robotics engineer with hands-on experience building real-time controllers,
-        digital logic hardware, and CPU architectures from scratch.
-        Passionate about low-level systems, autonomous robotics, and teaching the next generation of engineers.
-      </p>
-    </div>
-    <div class="contact-block">
-      <a href="https://github.com/philo-nabil">github.com/philo-nabil</a>
-      <a href="https://linkedin.com/in/philobatir-nabil">linkedin.com/in/philobatir-nabil</a>
-      <span>Egypt · Open to Relocation</span>
-    </div>
+    <h1>Philobatir <span>Nabil</span></h1>
+    <!-- A real UART 8N1 waveform (idle high, LSB first) of the bytes P H I L O. -->
+    <svg class="wave" viewBox="0 0 480 18" aria-hidden="true" focusable="false">
+      <path d="M0 2 H8 H16 H24 V16 H32 H40 H48 H56 H64 V2 H72 V16 H80 V2 H88 V16 H96 V2 H104 H112 V16 H120 H128 H136 H144 V2 H152 V16 H160 H168 V2 H176 V16 H184 V2 H192 H200 V16 H208 V2 H216 V16 H224 H232 V2 H240 V16 H248 H256 V2 H264 V16 H272 V2 H280 H288 V16 H296 H304 H312 V2 H320 H328 V16 H336 H344 V2 H352 V16 H360 V2 H368 H376 V16 H384 V2 H392 H400 H408 H416 V16 H424 H432 V2 H440 V16 H448 V2 H456 H464 H472 H480" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <p class="role">Embedded systems and robotics. Bare-metal C on AVR, robot control, and tools for embedded work.</p>
+    <p class="bio">
+      Computer &amp; Communications Engineering student graduating 2027, building from embedded C to web and
+      mobile apps. Robotics coach across three organizations since 2022, and currently the Leader of the
+      VEX IQ category at M&amp;P Robotix.
+    </p>
+    <p class="facts">B.Sc. Computer &amp; Communications Engineering, Alexandria National University, June 2027 · Alexandria, Egypt · Open to relocation</p>
+    <ul class="contact">
+      <li>
+        <a class="btn primary" href="mailto:philobatir2017@gmail.com">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          philobatir2017@gmail.com
+        </a>
+      </li>
+      <li>
+        <a class="btn" href="https://github.com/philo-nabil">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a class="btn" href="https://www.linkedin.com/in/philobatir-nabil/">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </li>
+    </ul>
   </header>
 
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
   <!-- PROJECTS -->
-  <div class="section-label"><h2>Projects</h2></div>
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
 
-  <div class="projects-grid">
+    <!-- 1. crystal-11 (featured) -->
+    <article class="featured" aria-labelledby="c11-h">
+      <div class="featured-head">
+        <img src="data:image/png;base64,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" alt="" width="72" height="72">
+        <div>
+          <h3 id="c11-h">crystal-11 AVR Wizard</h3>
+          <p class="meta">VS Code extension · TypeScript · Published, in active development</p>
+        </div>
+      </div>
+      <div class="featured-body">
+        <div>
+          <p>
+            Generates ATmega32A peripheral setup code in VS Code. You pick settings for GPIO, USART, ADC,
+            Timers 0–2, SPI, I2C and external interrupts in a form, and it writes <code>main.c</code>, builds
+            it with avr-gcc and flashes it with avrdude.
+          </p>
+          <p>
+            A free, cross-platform alternative to CodeVisionAVR's code wizard. I built it because
+            CodeVisionAVR needs Windows and I work on macOS.
+          </p>
+        </div>
+        <ul class="points">
+          <li>Creates a project folder with IntelliSense settings and a build task that produces <code>main.hex</code></li>
+          <li>Finds avr-gcc and avrdude by itself (PATH, Homebrew, apt, Arduino IDE, Microchip Studio, WinAVR, Scoop)</li>
+          <li>Flashes over USBasp, AVRISP mkII or Arduino as ISP</li>
+        </ul>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=philo-nabil.crystal-11-avr-wizard">VS Code Marketplace</a>
+        <a class="btn" href="https://github.com/philo-nabil/crystal-11">Source on GitHub</a>
+      </div>
+    </article>
 
-    <!-- FEATURED -->
-    <div class="card featured">
-      <div class="card-top-bar"></div>
-      <h3>PD Controller · VEX IQ Robotics</h3>
-      <p class="sub">C++ · Real Hardware · Competition Robotics · Private Repo (access on request)</p>
-      <p>
-        Built a real-time PD (Proportional-Derivative) feedback controller for autonomous navigation
-        in VEX IQ competition robotics. Implements gyroscope-based heading correction, pivot and spin
-        turns, and straight driving with live drift compensation, all running at 50 Hz on physical
-        hardware. Includes angle normalization, settled-count debouncing, and velocity clamping for
-        robust, repeatable autonomous routines.
-      </p>
-      <a href="https://youtu.be/7stJgtYao6I" target="_blank" style="display:block; margin: 14px 0; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); position: relative; text-decoration: none;">
-        <img src="https://img.youtube.com/vi/7stJgtYao6I/hqdefault.jpg" alt="VEX IQ PD Controller Demo" style="width:100%; display:block;">
-        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(37,20,8,0.35); transition: background 0.2s;"
-             onmouseover="this.style.background='rgba(37,20,8,0.5)'"
-             onmouseout="this.style.background='rgba(37,20,8,0.35)'">
-          <div style="width:54px; height:54px; background:var(--accent2); border-radius:50%; display:flex; align-items:center; justify-content:center;">
-            <div style="width:0; height:0; border-top:10px solid transparent; border-bottom:10px solid transparent; border-left:18px solid white; margin-left:4px;"></div>
+    <ol class="project-list">
+
+      <!-- 2. Parking robot -->
+      <li class="project">
+        <div>
+          <h3>Autonomous Parallel Parking Robot</h3>
+          <span class="role-note">Group project · I wrote the code</span>
+          <p class="meta">ATmega32A · C++ · Tested on hardware</p>
+        </div>
+        <div class="project-body">
+          <p>
+            A robot that parallel parks on its own. A non-blocking state machine runs the parking manoeuvre in
+            phases, reading HC-SR04 ultrasonic sensors and driving the motors through an L298N, using Timers 0, 1
+            and 2 and software servo PWM, with no RTOS. An HC-05 Bluetooth module streamed debug output.
+          </p>
+        </div>
+      </li>
+
+      <!-- 3. EV3 robots -->
+      <li class="project">
+        <div>
+          <h3>EV3 Robots with PS4 Controllers</h3>
+          <p class="meta">Python · ev3dev · Built for M&amp;P Robotix</p>
+        </div>
+        <div class="project-body">
+          <p>
+            Four LEGO EV3 robots, each paired to its own PS4 controller; a robot ignores every other controller.
+            The motors stop if the controller disconnects or the program crashes. Includes setup and
+            troubleshooting guides and deploy and diagnostic scripts, so coaches can run it themselves.
+          </p>
+          <div class="text-links">
+            <a href="https://github.com/philo-nabil/ev3-robots">Source on GitHub</a>
           </div>
         </div>
-        <div style="position:absolute; bottom:10px; left:12px; font-family:'DM Mono',monospace; font-size:0.68rem; color:white; letter-spacing:0.05em; opacity:0.9;">▶ Watch Demo</div>
-      </a>
-      <div class="tags">
-        <span class="tag">C++</span>
-        <span class="tag">PD Control</span>
-        <span class="tag">Gyroscope</span>
-        <span class="tag">Real Hardware</span>
-        <span class="tag">Autonomous</span>
-        <span class="tag">Embedded · 50Hz Loop</span>
-        <span class="tag">VEXcode IQ</span>
-      </div>
-    </div>
+      </li>
 
-    <!-- CARD 2 -->
-    <div class="card">
-      <div class="card-top-bar"></div>
-      <h3>Mano-Morris Single-Cycle CPU</h3>
-      <p class="sub">Proteus · Computer Architecture</p>
-      <p>
-        Complete single-cycle CPU designed from scratch in Proteus, including ALU, registers, program counter,
-        control unit, and memory interface. Validates the full fetch-decode-execute pipeline at the gate level.
-      </p>
-      <a href="https://github.com/philo-nabil/Morris-Mano-Computer" target="_blank" class="gh-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-        </svg>
-        philo-nabil/Morris-Mano-Computer
-      </a>
-      <div class="tags">
-        <span class="tag">CPU Design</span>
-        <span class="tag">ALU</span>
-        <span class="tag">Proteus</span>
-        <span class="tag">Architecture</span>
-      </div>
-    </div>
-
-    <!-- CARD 3 -->
-    <div class="card">
-      <div class="card-top-bar"></div>
-      <h3>8-bit Password Security System</h3>
-      <p class="sub">Digital Logic · Hardware</p>
-      <p>
-        Hardware password comparator using combinational logic for 8-bit matching with a 3-attempt
-        lockout in sequential logic. Pure gate-level design with no microcontroller abstraction.
-      </p>
-      <div class="tags">
-        <span class="tag">Digital Logic</span>
-        <span class="tag">Combinational</span>
-        <span class="tag">Sequential</span>
-      </div>
-    </div>
-
-    <!-- CARD 4 — full width -->
-    <div class="card full">
-      <div class="card-top-bar"></div>
-      <div>
-        <h3>Digital Clock &amp; Countdown Timer</h3>
-        <p class="sub">Counter ICs · Hardware</p>
-        <p>
-          Counter-based clock and timer with start, stop, and reset controls.
-          BCD-to-7-segment display driving with synchronous counter design and hardware state machine.
-        </p>
-      </div>
-      <div class="card-right">
-        <div class="tags">
-          <span class="tag">Counters</span>
-          <span class="tag">BCD</span>
-          <span class="tag">7-Segment</span>
-          <span class="tag">Timing</span>
+      <!-- 4. VEX IQ PD controller -->
+      <li class="project">
+        <div>
+          <h3>VEX IQ PD Controller</h3>
+          <p class="meta">C++ · VEXcode IQ · Built for M&amp;P Robotix</p>
         </div>
-      </div>
-    </div>
+        <div class="project-body">
+          <p>
+            Gyro-based PD control for pivot turns, spin turns and straight driving with heading correction.
+            Angle errors are wrapped to ±180° so turns take the shortest path, and a move only ends after the
+            error stays inside tolerance for several 20 ms cycles. Also available as an IQ Blocks version.
+          </p>
+          <a class="video" href="https://youtu.be/7stJgtYao6I">
+            <img src="https://img.youtube.com/vi/7stJgtYao6I/hqdefault.jpg" alt="Demo video on YouTube: top view of the VEX IQ robot on the competition field" loading="lazy" width="480" height="270">
+            <span class="play" aria-hidden="true"><span><svg width="18" height="20" viewBox="0 0 18 20"><path d="M3 1.5v17L17 10z" fill="#FDFAF3"/></svg></span></span>
+          </a>
+          <div class="text-links">
+            <a href="https://github.com/philo-nabil/vex-robotics-pd-controller">Source on GitHub</a>
+          </div>
+        </div>
+      </li>
 
-  </div>
+      <!-- 5. Morris Mano -->
+      <li class="project">
+        <div>
+          <h3>Morris Mano Basic Computer</h3>
+          <span class="role-note">Group project · I built the circuit</span>
+          <p class="meta">Proteus · Logic gates</p>
+        </div>
+        <div class="project-body">
+          <p>
+            The basic computer from Morris Mano's textbook, built from logic gates in Proteus with no code:
+            registers, common bus, ALU and control unit. Each instruction takes several clock cycles, stepped
+            by a sequence counter.
+          </p>
+          <div class="text-links">
+            <a href="https://github.com/philo-nabil/Morris-Mano-Computer">Source on GitHub</a>
+          </div>
+        </div>
+      </li>
 
-  <!-- SKILLS -->
-  <div class="skills-section">
-    <div class="section-label"><h2>Skills &amp; Tools</h2></div>
-    <div class="skills-grid">
-      <span class="skill-pill">C / C++</span>
-      <span class="skill-pill">Python</span>
-      <span class="skill-pill">Linux · Ubuntu &amp; RHEL</span>
-      <span class="skill-pill">Bash Scripting</span>
-      <span class="skill-pill">Microcontrollers</span>
-      <span class="skill-pill">PD / PID Control</span>
-      <span class="skill-pill">Digital Logic</span>
-      <span class="skill-pill">Proteus</span>
-      <span class="skill-pill">MATLAB</span>
-      <span class="skill-pill">Git / GitHub</span>
-      <span class="skill-pill">Computer Architecture</span>
-    </div>
-  </div>
+      <!-- 6. Digital logic -->
+      <li class="project">
+        <div>
+          <h3>Digital Logic</h3>
+          <p class="meta">Built on hardware</p>
+        </div>
+        <div class="project-body">
+          <ul class="points">
+            <li><strong>8-bit password lock:</strong> combinational comparator with a 3-attempt lockout in sequential logic.</li>
+            <li><strong>Digital clock and countdown timer:</strong> synchronous counters driving 7-segment displays through BCD decoders, with start, stop and reset.</li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- 7. M&P management app -->
+      <li class="project">
+        <div>
+          <h3>M&amp;P Robotix Management App</h3>
+          <p class="meta">React · Java Spring Boot · PostgreSQL · Docker</p>
+        </div>
+        <div class="project-body">
+          <p>
+            Web app for running M&amp;P Robotix, including the VEX IQ category: leader and coach logins, members,
+            groups, meetings and attendance, in Arabic and English. Every permission is checked twice, in the
+            Java code and in PostgreSQL row-level security.
+          </p>
+          <p class="private">In development. Private repository.</p>
+        </div>
+      </li>
+
+      <!-- 8. Graph visualizer -->
+      <li class="project">
+        <div>
+          <h3>Graph Search Visualizer</h3>
+          <p class="meta">React · Vite</p>
+        </div>
+        <div class="project-body">
+          <p>Build a graph, then step through BFS or DFS one node at a time.</p>
+          <div class="text-links">
+            <a href="https://philo-nabil.github.io/graph-search-visualizer/">Live demo</a>
+            <a href="https://github.com/philo-nabil/graph-search-visualizer">Source on GitHub</a>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </section>
 
   <!-- EXPERIENCE -->
-  <div class="experience-section">
-    <div class="section-label"><h2>Experience</h2></div>
-    <div class="exp-grid">
-      <div class="exp-card">
-        <div class="exp-title">Robotics Coach</div>
-        <div class="exp-org">Metanoia Planet</div>
-        <div class="exp-year">2023 to Present</div>
-        <div class="exp-desc">Taught programming fundamentals using Scratch and hands-on robotics with LEGO EV3 and WeDo platforms.</div>
-      </div>
-      <div class="exp-card">
-        <div class="exp-title">Robotics Coach</div>
-        <div class="exp-org">Eime Continuing Education Center</div>
-        <div class="exp-year">2022 to Present</div>
-        <div class="exp-desc">Designed and delivered a full curriculum for LEGO Spike robotics, covering mechanics, sensors, and autonomous programming.</div>
-      </div>
-      <div class="exp-card">
-        <div class="exp-title">Robotics Coach</div>
-        <div class="exp-org">M&amp;P Robotix</div>
-        <div class="exp-year">2024 to Present</div>
-        <div class="exp-desc">Mentoring competitive VEX IQ teams in programming, PD control systems, and competition strategy.</div>
+  <section id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <ul class="exp-list">
+      <li>
+        <div class="exp-year">2026 – present</div>
+        <div>
+          <div class="exp-title">Leader, VEX IQ category (volunteer)</div>
+          <div class="exp-org">M&amp;P Robotix</div>
+          <p class="exp-desc">Lead the VEX IQ category, one of five at M&amp;P Robotix. Wrote the PD controller and the EV3 controller software above for the team.</p>
+        </div>
+      </li>
+      <li>
+        <div class="exp-year">2023 – present</div>
+        <div>
+          <div class="exp-title">Robotics Coach</div>
+          <div class="exp-org">Metanoia Planet</div>
+          <p class="exp-desc">Coach students in Scratch, LEGO WeDo and EV3, and FIRST LEGO League (FLL) teams.</p>
+        </div>
+      </li>
+      <li>
+        <div class="exp-year">2022 – present</div>
+        <div>
+          <div class="exp-title">Robotics Coach</div>
+          <div class="exp-org">Eime Continuing Education Center</div>
+          <p class="exp-desc">Coach students in LEGO Spike Prime and FIRST LEGO League (FLL) teams.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <dl class="skills">
+      <dt>Embedded</dt>
+      <dd>Bare-metal C (AVR) · PD / PID control · Digital logic · Computer architecture · Proteus</dd>
+      <dt>Languages</dt>
+      <dd>C · C++ · Python · Bash · TypeScript (VS Code extensions) · MATLAB</dd>
+      <dt>Tools</dt>
+      <dd>Linux · Git</dd>
+      <dt>Learning</dt>
+      <dd class="learning">Java / Spring Boot</dd>
+    </dl>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" aria-labelledby="certificates-h">
+    <h2 id="certificates-h">Certificates</h2>
+    <div class="cert">
+      <div class="exp-year">April 2026</div>
+      <div>
+        <div class="exp-title">GCI World: AI &amp; Data Science Program (online)</div>
+        <div class="exp-org">Matsuo-Iwasawa Laboratory, University of Tokyo</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- FOOTER -->
+  </main>
+
   <footer>
-    <p>Embedded Systems Engineering Portfolio · 2025</p>
-    <div class="open-badge">Open to Relocation · Visa Sponsorship Welcome</div>
+    <p class="footer-cta">Looking for an embedded systems or robotics internship? <a href="mailto:philobatir2017@gmail.com">Email me</a>.</p>
+    <p class="copy">© 2026 Philobatir Nabil</p>
   </footer>
 
 </div>
-
-<!-- Decorative SVG -->
-<svg class="corner-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="50" cy="50" r="48" stroke="#7C3D12" stroke-width="1"/>
-  <circle cx="50" cy="50" r="36" stroke="#7C3D12" stroke-width="0.5"/>
-  <circle cx="50" cy="50" r="24" stroke="#7C3D12" stroke-width="0.5"/>
-  <line x1="2" y1="50" x2="98" y2="50" stroke="#7C3D12" stroke-width="0.5"/>
-  <line x1="50" y1="2" x2="50" y2="98" stroke="#7C3D12" stroke-width="0.5"/>
-</svg>
 </body>
 </html>
